@@ -1,0 +1,54 @@
+[Unit]
+Description=Strata HTTP Server (OpenAI/Anthropic API on 127.0.0.1:9932)
+Documentation=https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL.md
+
+[Service]
+Type=simple
+# Before first launch or after changing presets stop this service and run the
+# following commands before updating the profile here and restarting:
+# > strata launch --preset "$preset" --plan  # verification
+# > strata launch --preset "$preset" --tune quick --retune --no-tui --yes
+# > strata launch --preset "$preset" --stop
+Environment=STRATA_PROFILE=launch-qwen4-35b-a3b
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=CUDA_CACHE_PATH=%C/strata/nv
+EnvironmentFile=-%E/strata/environment.conf
+ExecStart=/usr/bin/strata serve --profile ${STRATA_PROFILE} --shutdown-timeout 30
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=60
+LimitRTTIME=infinity
+
+# Security
+NoNewPrivileges=yes
+# Sandboxing (mirrors llama-server unit)
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindPaths=-%h/.config/strata
+BindPaths=-%h/.local/share/strata
+BindPaths=-%h/.local/state/strata
+CacheDirectory=strata
+PrivateTmp=yes
+DevicePolicy=closed
+# Devices in /dev/dri
+DeviceAllow=char-drm rw
+# /dev/nvidia0, /dev/nvidia1, etc, for the CUDA engine
+DeviceAllow=char-nvidia rw
+# /dev/nvidiactl
+DeviceAllow=char-nvidiactl rw
+# /dev/nvidia-uvm
+DeviceAllow=char-nvidia-uvm rw
+ProtectHostname=yes
+ProtectClock=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=default.target

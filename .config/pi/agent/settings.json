@@ -1,9 +1,15 @@
 {
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.8.0",
   "theme": "gruvbox-dark-medium",
-  "defaultProvider": "llama.cpp",
-  "defaultModel": "gemma4:12B",
+  "defaultProvider": "strata",
+  "defaultModel": "qwen4-35b-a3b-compact",
+  "defaultThinkingLevel": "medium",
   "quietStartup": true,
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 16384,
+    "keepRecentTokens": 4096
+  },
   "packages": [
     "npm:pi-web-access",
     "git:https://github.com/hasit/pi-community-themes",
@@ -13,5 +19,8 @@
     "/usr/share/doc/pi/examples/extensions/inline-bash.ts",
     "/usr/share/doc/pi/examples/extensions/permission-gate.ts",
     "/usr/share/doc/pi/examples/extensions/questionnaire.ts"
-  ]
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
+  }
 }

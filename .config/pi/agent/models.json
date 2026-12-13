@@ -1,0 +1,32 @@
+{
+  "providers": {
+    "strata": {
+      "baseUrl": "http://127.0.0.1:9932/v1",
+      "api": "openai-completions",
+      "apiKey": "strata-local",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false
+      },
+      "models": [
+        {
+          "id": "qwen4-35b-a3b-compact",
+          "name": "Qwen4-35B-A3B",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 16384,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
+  }
+}
