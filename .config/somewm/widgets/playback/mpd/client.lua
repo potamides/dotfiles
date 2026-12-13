@@ -63,6 +63,9 @@ function mpc:_connect()
       return
     end
 
+    -- client timeout is inherited by the socket which we don't want
+    conn:get_socket():set_timeout(0)
+
     local input, output = conn:get_input_stream(), conn:get_output_stream()
     self._conn, self._output, self._input = conn, output, Gio.DataInputStream.new(input)
 
