@@ -25,7 +25,7 @@ vim.opt.expandtab = true
 
 -- line break configuration
 vim.opt.textwidth = 79
-vim.opt.colorcolumn = {80, 120}
+vim.opt.colorcolumn = {"80", "120"}
 vim.opt.breakindent = true
 vim.opt.linebreak = true
 vim.opt.smoothscroll = true
