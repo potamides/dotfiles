@@ -710,7 +710,7 @@ modes.launcher = gears.table.join(
       handler = keybindings[6][3]
     },
     {
-      description = "switch monitor setup",
+      description = "cycle fractional scaling",
       pattern = { "F7" },
       handler = keybindings[7][3]
     },
