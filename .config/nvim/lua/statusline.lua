@@ -218,7 +218,7 @@ function statusline.setup(opts)
   lualine.setup{
     extensions = {
       -- special statusline for netrw that only shows the path
-      {sections = {lualine_c = {pathshorten(components.cwd)}}, filetypes = {"netrw"}},
+      {sections = {lualine_c = {pathshorten(components.cwd)}}, filetypes = {"netrw", "directory"}},
       -- special statusline for custom nvim-dap and undotree sidebar
       {sections = {
         lualine_c = {{
